@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## App architecture
+- Use TanStack file routes and a shared React context in the root layout for the explicitly session-only demo; no real payments, AI model calls or browser persistence.
+- Keep review transitions in a client-safe domain module and test its human-approval and confidence rules, so all review entry points enforce the same safeguards.

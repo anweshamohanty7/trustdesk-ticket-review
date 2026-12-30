@@ -1,29 +1,32 @@
-# Welcome to your Lovable project
+# TrustDesk AI
 
-This project was built with [Lovable](https://lovable.dev).
+An evidence-led workflow copilot prototype for customer support team leads reviewing refund and escalation tickets. AI assists; humans decide.
 
-## Build with Lovable
+## Explore
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+- Dashboard: illustrative ticket analytics and actionable pending reviews.
+- Support Tickets: searchable, filtered queue with ticket details.
+- AI Review Centre: high-confidence duplicate payment (TD-1048), low-confidence receipt (TD-1047), and conflicting policies (TD-1046).
+- Human approval, rejection, correction, information-request and escalation workflows record reviewer names, reasons and before/after decisions.
+- Audit Log: dynamically updated, searchable decision history.
+- Trust & Metrics: North Star, activation, Week-3 retention, guardrails and a proposed ship-or-kill rule.
+- Quick start: a four-step onboarding walkthrough to a first useful review.
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+## Honest demo boundaries
+
+All customers, policies, AI responses and analytics are illustrative. No real AI model, payment service, customer messaging or external integrations are connected. Human approval records a decision; it never executes a refund. Changes live only in the current session and reset on page refresh. No API keys are required.
+
+The supplied assignment’s real interviews, competitor hands-on evidence and usability research must be conducted by the applicant. This prototype does not fabricate those findings or claim the assignment is complete.
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+React 19, TypeScript, TanStack Start and Router, Tailwind CSS, shadcn/ui, Lucide and Recharts.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install
+bun run dev
+bun run test --maxWorkers=2
+bun run build
 ```
 
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+Review guardrails are covered in `src/test/review-rules.test.ts`.

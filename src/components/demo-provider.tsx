@@ -1,0 +1,9 @@
+import {createContext,useContext,useState,type ReactNode} from 'react';
+import {initialTickets, initialAudit, reviewTicket, demoMetrics, type Action, type Audit} from '@/lib/demo';
+import {toast} from 'sonner';
+const useDemoState=()=>{const [tickets,setTickets]=useState(initialTickets);const [audit,setAudit]=useState<Audit[]>(initialAudit);const [actions,setActions]=useState<Action[]>([]);const [reviewer,setReviewer]=useState('Anwesha Roy');const [workspace,setWorkspace]=useState('Acme Support');const [notifications,setNotifications]=useState(true);const [onboarding,setOnboarding]=useState(false);
+function act(id:string,action:Action,reason:string,decision:string,confirmed=false){const ticket=tickets.find(t=>t.id===id);if(!ticket) return false;try{const updated=reviewTicket(ticket,action,reviewer,reason,decision,confirmed);setTickets(prev=>prev.map(t=>t.id===id?updated:t));setActions(prev=>[...prev,action]);setAudit(prev=>[{id:crypto.randomUUID(),time:new Date().toISOString(),ticket:id,action,previous:`${ticket.recommendation} (${ticket.confidence}% confidence)`,decision:updated.recommendation,reviewer,reason},...prev]);toast.success(`${id}: ${action.toLowerCase()}`,{description:'Review recorded in the audit log. No payment was executed.'});return true;}catch(e){toast.error(e instanceof Error?e.message:'Unable to record review.');return false;}}
+return {tickets,audit,actions,metrics:demoMetrics(actions),reviewer,setReviewer,workspace,setWorkspace,notifications,setNotifications,onboarding,setOnboarding,act};};
+const DemoContext=createContext<ReturnType<typeof useDemoState>|null>(null);
+export function DemoProvider({children}:{children:ReactNode}){const state=useDemoState();return <DemoContext.Provider value={state}>{children}</DemoContext.Provider>}
+export function useDemo(){const value=useContext(DemoContext);if(!value)throw new Error('Demo context missing');return value;}
